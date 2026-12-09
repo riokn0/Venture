@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VENTURE — туры, билеты и путешествия без лишних хлопот</title>
+    <meta name="description"
+        content="Подбор туров, авиабилетов и отелей по популярным направлениям. Удобный поиск по стране и бюджету, понятные условия и поддержка на всех этапах поездки.">
+    <link rel="canonical" href="https://example.github.io/project-name/index.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="index.html" aria-current="page">
+                <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+                <span class="brand__name">VENTURE</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+                Меню
+            </button>
+
+            <nav id="primary-nav" class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li><a class="site-nav__link is-active" href="index.html" aria-current="page">Главная</a></li>
+                    <li><a class="site-nav__link" href="directions.html">Направления</a></li>
+                    <li><a class="site-nav__link" href="services.html">Услуги</a></li>
+                    <li><a class="site-nav__link" href="blog.html">Блог</a></li>
+                    <li><a class="site-nav__link" href="about.html">О нас</a></li>
+                    <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Блок 1. Главный экран и быстрый подбор -->
+        <section class="hero" aria-labelledby="hero-title">
+            <img class="hero__bg" src="img/Image.png" alt="Побережье и скалы у моря в ясный день" width="1440"
+                height="540">
+            <div class="container hero__content">
+                <h1 id="hero-title" class="hero__title">Откройте мир без лишних хлопот</h1>
+                <p class="hero__subtitle">Туры, билеты и отели — всё в одном месте</p>
+
+                <form id="quick-search-form" class="search-bar" novalidate>
+                    <div class="search-bar__field">
+                        <label class="visually-hidden" for="search-destination">Куда</label>
+                        <input id="search-destination" name="destination" type="search"
+                            placeholder="Куда (например, Италия)" autocomplete="off">
+                    </div>
+
+                    <div class="search-bar__field">
+                        <label class="visually-hidden" for="search-guests">Туристы</label>
+                        <input id="search-guests" name="guests" type="number" min="1" max="20" placeholder="Туристы">
+                    </div>
+
+                    <div class="search-bar__field">
+                        <label class="visually-hidden" for="search-date">Когда</label>
+                        <input id="search-date" name="date" type="text" placeholder="Когда (например, май)">
+                    </div>
+
+                    <div class="search-bar__field">
+                        <label class="visually-hidden" for="search-budget">Бюджет до, ₽</label>
+                        <input id="search-budget" name="budget" type="number" min="500" step="100"
+                            placeholder="Бюджет до, ₽">
+                    </div>
+
+                    <button class="btn btn--accent search-bar__submit" type="submit">Найти</button>
+                </form>
+
+                <p id="search-feedback" class="search-bar__feedback" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <!-- Блок 2. Популярные направления -->
+        <section class="section" aria-labelledby="destinations-title">
+            <div class="container">
+                <div class="section__head">
+                    <h2 id="destinations-title" class="section__title">Популярные направления</h2>
+
+                </div>
+
+                <div id="destinations-grid" class="cards-grid">
+                    <article class="card" data-country="франция" data-price="3200">
+                        <img class="card__img" src="img/франция.jpg" alt="Вид на город и Эйфелеву башню во Франции"
+                            width="320" height="200" loading="lazy">
+                        <div class="card__body">
+                            <h3 class="card__title">
+                                <a href="tour-france.html">Франция</a>
+                            </h3>
+                            <p class="card__price">от 3 200 ₽ / сутки</p>
+                        </div>
+                    </article>
+
+                    <article class="card" data-country="турция" data-price="1584">
+                        <img class="card__img" src="img/турция.jpg"
+                            alt="Воздушные шары на рассвете над долиной в Турции" width="320" height="200"
+                            loading="lazy">
+                        <div class="card__body">
+                            <h3 class="card__title">
+                                <a href="tour.html">Турция</a>
+                            </h3>
+                            <p class="card__price">от 1 584 ₽ / сутки</p>
+                        </div>
+                    </article>
+
+                    <article class="card" data-country="беларусь" data-price="2546">
+                        <img class="card__img" src="img/беларусь.jpg"
+                            alt="Историческая площадь и архитектура в Беларуси" width="320" height="200" loading="lazy">
+                        <div class="card__body">
+                            <h3 class="card__title">
+                                <a href="tour-belarus.html">Беларусь</a>
+                            </h3>
+                            <p class="card__price">от 2 546 ₽ / сутки</p>
+                        </div>
+                    </article>
+
+                    <article class="card" data-country="италия" data-price="3055">
+                        <img class="card__img" src="img/италия.jpg"
+                            alt="Прибрежный городок с разноцветными домами в Италии" width="320" height="200"
+                            loading="lazy">
+                        <div class="card__body">
+                            <h3 class="card__title">
+                                <a href="tour-italy.html">Италия</a>
+                            </h3>
+                            <p class="card__price">от 3 055 ₽ / сутки</p>
+                        </div>
+                    </article>
+
+                    <article class="card" data-country="китай" data-price="3200">
+                        <img class="card__img" src="img/китай.jpeg" alt="Вечерняя улица с фонарями и вывесками в Китае"
+                            width="320" height="200" loading="lazy">
+                        <div class="card__body">
+                            <h3 class="card__title">
+                                <a href="tour-china.html">Китай</a>
+                            </h3>
+                            <p class="card__price">от 3 200 ₽ / сутки</p>
+                        </div>
+                    </article>
+
+                    <article class="card" data-country="абхазия" data-price="1584">
+                        <img class="card__img" src="img/абхазия.jpg" alt="Горное озеро и лесистые склоны в Абхазии"
+                            width="320" height="200" loading="lazy">
+                        <div class="card__body">
+                            <h3 class="card__title">
+                                <a href="tour-abkhazia.html">Абхазия</a>
+                            </h3>
+                            <p class="card__price">от 1 584 ₽ / сутки</p>
+                        </div>
+                    </article>
+
+                    <article class="card" data-country="таиланд" data-price="2546">
+                        <img class="card__img" src="img/таиланд.webp" alt="Храмовый комплекс и статуя в Таиланде"
+                            width="320" height="200" loading="lazy">
+                        <div class="card__body">
+                            <h3 class="card__title">
+                                <a href="tour-thailand.html">Таиланд</a>
+                            </h3>
+                            <p class="card__price">от 2 546 ₽ / сутки</p>
+                        </div>
+                    </article>
+
+                    <article class="card" data-country="египет" data-price="3055">
+                        <img class="card__img" src="img/египет.jpg" alt="Пирамиды в пустыне в Египте" width="320"
+                            height="200" loading="lazy">
+                        <div class="card__body">
+                            <h3 class="card__title">
+                                <a href="tour-egypt.html">Египет</a>
+                            </h3>
+                            <p class="card__price">от 3 055 ₽ / сутки</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="section__cta">
+                    <a class="btn btn--primary" href="directions.html">Посмотреть все туры</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок 3. Почему мы? -->
+        <section class="section section--alt" aria-labelledby="why-title">
+            <div class="container">
+                <h2 id="why-title" class="section__title section__title--center">Почему мы?</h2>
+
+                <div class="benefits-grid">
+                    <article class="benefit-card">
+                        <h3 class="benefit-card__value">100%</h3>
+                        <p class="benefit-card__text">
+                            Прозрачные условия бронирования, понятные правила переноса и возврата, а также поддержка на
+                            связи до конца поездки.
+                        </p>
+                    </article>
+
+                    <article class="benefit-card">
+                        <h3 class="benefit-card__value">12+ лет</h3>
+                        <p class="benefit-card__text">
+                            Опыт организации маршрутов, стыковок и размещения с учётом сезонности, документов и
+                            особенностей каждого направления.
+                        </p>
+                    </article>
+
+                    <article class="benefit-card">
+                        <h3 class="benefit-card__value">50+ стран</h3>
+                        <p class="benefit-card__text">
+                            Проверенные отели, локальные гиды и партнёрские программы для самостоятельных и групповых
+                            поездок.
+                        </p>
+                    </article>
+
+                    <article class="benefit-card">
+                        <h3 class="benefit-card__value">До 30%</h3>
+                        <p class="benefit-card__text">
+                            Выгодные тарифы при раннем планировании, сезонных акциях и подборе комбинированных перелётов
+                            с проживанием.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div class="site-footer__brand">
+                <a class="brand brand--light" href="index.html">
+                    <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+                    <span class="brand__name">VENTURE</span>
+                </a>
+                <p class="site-footer__desc">Помогаем открывать новые страны без лишних хлопот.</p>
+                <p class="site-footer__copy">© 2026 Туристический сервис “Venture”. Все права защищены.</p>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__heading">Навигация</h2>
+                <ul class="site-footer__list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="directions.html">Направления</a></li>
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__heading">Услуги</h2>
+                <ul class="site-footer__list">
+                    <li><a href="services.html#tours">Подбор туров</a></li>
+                    <li><a href="services.html#hotels">Бронирование отелей</a></li>
+                    <li><a href="services.html#flights">Авиабилеты</a></li>
+                    <li><a href="services.html#visas">Оформление виз</a></li>
+                    <li><a href="services.html#insurance">Туристическая страховка</a></li>
+                    <li><a href="services.html#transfers">Трансферы и экскурсии</a></li>
+                </ul>
+            </div>
+
+            <div class="site-footer__col">
+                <h2 class="site-footer__heading">Контакты</h2>
+                <ul class="site-footer__list">
+                    <li><a href="contacts.html">Связаться с нами</a></li>
+                    <li><a href="directions.html">Каталог направлений</a></li>
+                    <li><a href="blog.html">Полезные статьи</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
