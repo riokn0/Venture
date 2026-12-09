@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Блог о путешествиях — VENTURE</title>
+  <meta name="description" content="Практические советы, лайфхаки, маршруты и руководства по оформлению виз и сборке багажа от команды VENTURE.">
+  <link rel="canonical" href="https://example.github.io/project-name/blog.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+        <span class="brand__name">VENTURE</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Меню
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="directions.html">Направления</a></li>
+          <li><a class="site-nav__link" href="services.html">Услуги</a></li>
+          <li><a class="site-nav__link is-active" href="blog.html" aria-current="page">Блог</a></li>
+          <li><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Блок 1. Шапка блога и фильтры по тегам -->
+    <section class="page-hero" aria-labelledby="blog-hero-title">
+      <div class="container">
+        <h1 id="blog-hero-title" class="page-hero__title">БЛОГ О ПУТЕШЕСТВИЯХ</h1>
+        <p class="page-hero__subtitle">
+          Практические советы, лайфхаки и вдохновляющие маршруты от нашей команды
+        </p>
+
+        <div id="blog-tags" class="blog-tags">
+          <button class="tag-btn is-active" type="button" data-tag="all">Все статьи</button>
+          <button class="tag-btn" type="button" data-tag="hacks">Лайфхаки</button>
+          <button class="tag-btn" type="button" data-tag="destinations">Направления</button>
+          <button class="tag-btn" type="button" data-tag="visa">Виза и документы</button>
+          <button class="tag-btn" type="button" data-tag="kids">С детьми</button>
+          <button class="tag-btn" type="button" data-tag="food">Гастрономия</button>
+          <button id="reset-blog-tags" class="filter-reset-btn" type="button">Сбросить фильтры</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 2. Наши статьи -->
+    <section class="section" aria-labelledby="our-articles-title">
+      <div class="container">
+        <h2 id="our-articles-title" class="section__title">НАШИ СТАТЬИ</h2>
+
+        <div id="articles-grid" class="cards-grid cards-grid--4">
+          <!-- Статья 1 -->
+          <article class="card article-card" data-category="hacks">
+            <img class="card__img" src="img/чемодан.jpg" alt="Паспорт, билеты и собранный чемодан" width="320" height="200">
+            <div class="card__body">
+              <h3 class="card__title">
+                <a href="article.html">Как собрать чемодан в ручную кладь на 10 дней: список вещей и лайфхаки</a>
+              </h3>
+              <div class="article-card__meta">
+                <span>Дата: 12 мая</span>
+                <span>Время чтения: 5 минут</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Статья 2 -->
+          <article class="card article-card" data-category="food">
+            <img class="card__img" src="img/еда стамбул.jpg" alt="Разнообразные турецкие блюда на столе" width="320" height="200">
+            <div class="card__body">
+              <h3 class="card__title">
+                <a href="article.html">Что обязательно попробовать в Стамбуле: 7 блюд, кроме шаурмы</a>
+              </h3>
+              <div class="article-card__meta">
+                <span>Дата: 8 мая</span>
+                <span>Время чтения: 4 минуты</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Статья 3 -->
+          <article class="card article-card" data-category="visa">
+            <img class="card__img" src="img/шенген.jpg" alt="Паспорт с визовой наклейкой Шенген" width="320" height="200">
+            <div class="card__body">
+              <h3 class="card__title">
+                <a href="article.html">Шенген в 2026: какие документы нужны и как не получить отказ</a>
+              </h3>
+              <div class="article-card__meta">
+                <span>Дата: 5 мая</span>
+                <span>Время чтения: 7 минут</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Статья 4 -->
+          <article class="card article-card" data-category="kids">
+            <img class="card__img" src="img/ребенок.jpg" alt="Ребёнок с чемоданом в аэропорту" width="320" height="200">
+            <div class="card__body">
+              <h3 class="card__title">
+                <a href="article.html">Перелёт с ребенком до 3 лет: чек-лист для родителей</a>
+              </h3>
+              <div class="article-card__meta">
+                <span>Дата: 1 мая</span>
+                <span>Время чтения: 6 минут</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Статья 5 -->
+          <article class="card article-card" data-category="destinations">
+            <img class="card__img" src="img/абхазия2.jpg" alt="Озеро Рица и горы в Абхазии" width="320" height="200" loading="lazy">
+            <div class="card__body">
+              <h3 class="card__title">
+                <a href="article.html">Абхазия на машине: маршрут на 5 дней с водопадами и озерами</a>
+              </h3>
+              <div class="article-card__meta">
+                <span>Дата: 7 мая</span>
+                <span>Время чтения: 8 минут</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Статья 6 -->
+          <article class="card article-card" data-category="hacks">
+            <img class="card__img" src="img/табло.jpg" alt="Табло вылетов и человек со смартфоном" width="320" height="200" loading="lazy">
+            <div class="card__body">
+              <h3 class="card__title">
+                <a href="article.html">Как сэкономить на авиабилетах: 5 рабочих стратегий</a>
+              </h3>
+              <div class="article-card__meta">
+                <span>Дата: 3 мая</span>
+                <span>Время чтения: 5 минут</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Статья 7 -->
+          <article class="card article-card" data-category="hacks">
+            <img class="card__img" src="img/чел с ноутом.jpg" alt="Человек с ноутбуком и смартфоном во время поездки" width="320" height="200" loading="lazy">
+            <div class="card__body">
+              <h3 class="card__title">
+                <a href="article.html">Как остаться на связи за границей: eSIM vs роуминг vs местная SIM-карта</a>
+              </h3>
+              <div class="article-card__meta">
+                <span>Дата: 11 мая</span>
+                <span>Время чтения: 4 минуты</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Статья 8 -->
+          <article class="card article-card" data-category="destinations">
+            <img class="card__img" src="img/дубай1.jpg" alt="Ночной Дубай с поющими фонтанами" width="320" height="200" loading="lazy">
+            <div class="card__body">
+              <h3 class="card__title">
+                <a href="article.html">Дубай без переплат: как увидеть город, если у вас всего 12 часов на стыковке</a>
+              </h3>
+              <div class="article-card__meta">
+                <span>Дата: 14 мая</span>
+                <span>Время чтения: 6 минут</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="section__cta">
+          <button id="load-more-articles-btn" class="btn btn--primary" type="button">Показать еще</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 3. Форма подписки -->
+    <section class="section section--alt" aria-labelledby="subscribe-title">
+      <div class="container">
+        <div class="subscribe-box">
+          <h2 id="subscribe-title" class="subscribe-box__title">НЕ ПРОПУСКАЙТЕ НОВЫЕ СТАТЬИ</h2>
+          <p class="subscribe-box__text">
+            Раз в неделю присылаем лучшие лайфхаки и горячие туры. Без спама.
+          </p>
+
+          <form id="subscribe-form" class="subscribe-form" novalidate>
+            <div class="subscribe-form__field">
+              <label class="visually-hidden" for="subscribe-email">Ваш Email</label>
+              <input
+                id="subscribe-email"
+                name="email"
+                type="email"
+                placeholder="Email"
+                autocomplete="email"
+              >
+            </div>
+            <button class="btn btn--accent subscribe-form__btn" type="submit">ПОДПИСАТЬСЯ</button>
+          </form>
+
+          <p id="subscribe-feedback" class="subscribe-form__feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand brand--light" href="index.html">
+          <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+          <span class="brand__name">VENTURE</span>
+        </a>
+        <p class="site-footer__desc">Помогаем открывать новые страны без лишних хлопот.</p>
+        <p class="site-footer__copy">© 2026 Туристический сервис “Venture”. Все права защищены.</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Навигация</h2>
+        <ul class="site-footer__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="directions.html">Направления</a></li>
+          <li><a href="services.html">Услуги</a></li>
+          <li><a href="blog.html">Блог</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Услуги</h2>
+        <ul class="site-footer__list">
+          <li><a href="services.html#tours">Подбор туров</a></li>
+          <li><a href="services.html#hotels">Бронирование отелей</a></li>
+          <li><a href="services.html#flights">Авиабилеты</a></li>
+          <li><a href="services.html#visas">Оформление виз</a></li>
+          <li><a href="services.html#insurance">Туристическая страховка</a></li>
+          <li><a href="services.html#transfers">Трансферы и экскурсии</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">МЫ В СОЦСЕТЯХ</h2>
+        <ul class="site-footer__list">
+          <li><a href="https://vk.com" target="_blank" rel="noopener">Vk</a></li>
+          <li><a href="https://t.me" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
