@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О нас — VENTURE</title>
+  <meta name="description" content="Узнайте о команде и подходе туристического сервиса VENTURE: прозрачная стоимость, проверенные партнёры и поддержка на связи в поездке.">
+  <link rel="canonical" href="https://example.github.io/project-name/about.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+        <span class="brand__name">VENTURE</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Меню
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="directions.html">Направления</a></li>
+          <li><a class="site-nav__link" href="services.html">Услуги</a></li>
+          <li><a class="site-nav__link" href="blog.html">Блог</a></li>
+          <li><a class="site-nav__link is-active" href="about.html" aria-current="page">О нас</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Блок 1. Главный экран -->
+    <section class="hero about-hero" aria-labelledby="about-hero-title">
+      <img
+        class="hero__bg"
+        src="img/mont.jpg"
+        alt="Горные вершины и облака в ясную погоду"
+        width="1440"
+        height="460"
+      >
+      <div class="container hero__content">
+        <h1 id="about-hero-title" class="hero__title">МЫ ДЕЛАЕМ ПУТЕШЕСТВИЯ ПРОСТЫМИ</h1>
+        <p class="hero__subtitle about-hero__subtitle">
+          С 2025 года мы помогаем тысячам людей открывать новые страны без стресса, переплат и лишних хлопот.
+        </p>
+      </div>
+    </section>
+
+    <!-- Блок 2. О нас -->
+    <section class="section" aria-labelledby="about-section-title">
+      <div class="container tour-text-block">
+        <h2 id="about-section-title" class="section__title">О НАС</h2>
+        <p>
+          «Venture» — это площадка, где можно собрать поездку целиком, не переключаясь между десятком вкладок.
+        </p>
+        <p>
+          Мы работаем с проверенными отелями и авиакомпаниями, чтобы вы могли забронировать проживание, купить билеты, оформить страховку и получить визовую поддержку в одном месте. Наш подход строится на прозрачности: вы сразу видите финальную стоимость без скрытых сборов, а все документы приходят на почту в понятном виде. Если на каком-то этапе возникают вопросы — менеджер на связи и помогает решить их в рабочем порядке.
+        </p>
+        <p>
+          Мы не обещаем «путешествие мечты». Мы просто делаем так, чтобы организация поездки заняла минимум времени и прошла без сюрпризов.
+        </p>
+      </div>
+    </section>
+
+    <!-- Блок 3. Наша команда -->
+    <section class="section section--alt" aria-labelledby="team-title">
+      <div class="container">
+        <h2 id="team-title" class="section__title section__title--center">НАША КОМАНДА</h2>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <img
+              class="team-card__photo"
+              src="img/дияна.jpg"
+              alt="Портрет директора по сервису"
+              width="260"
+              height="280"
+              loading="lazy"
+            >
+            <div class="team-card__body">
+              <h3 class="team-card__role">Директор по сервису</h3>
+              <p class="team-card__name">Исхакова Диана</p>
+              <p class="team-card__quote">«Объездила 40 стран и знает, где лучший кофе в Стамбуле»</p>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <img
+              class="team-card__photo"
+              src="img/алинка.jpg"
+              alt="Портрет директора по турам"
+              width="260"
+              height="280"
+              loading="lazy"
+            >
+            <div class="team-card__body">
+              <h3 class="team-card__role">Директор по турам</h3>
+              <p class="team-card__name">Митинова Алина</p>
+              <p class="team-card__quote">«Знает, как перебронировать отель за 5 минут, пока вы стоите на стойке регистрации»</p>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <img
+              class="team-card__photo"
+              src="img/лиек.jpg"
+              alt="Портрет визового специалиста"
+              width="260"
+              height="280"
+              loading="lazy"
+            >
+            <div class="team-card__body">
+              <h3 class="team-card__role">Визовый специалист</h3>
+              <p class="team-card__name">Зарипова Лия</p>
+              <p class="team-card__quote">«Поможет собрать документы так, чтобы консульство не задало ни одного лишнего вопроса»</p>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <img
+              class="team-card__photo"
+              src="img/шобик.jpg"
+              alt="Портрет менеджера поддержки"
+              width="260"
+              height="280"
+              loading="lazy"
+            >
+            <div class="team-card__body">
+              <h3 class="team-card__role">Менеджер поддержки 24/7</h3>
+              <p class="team-card__name">Шобик Евгения</p>
+              <p class="team-card__quote">«Всегда на связи, даже в 3 часа ночи, если у вас стыковка в Дубае»</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 4. Наши партнёры -->
+    <section class="section" aria-labelledby="partners-title">
+      <div class="container">
+        <h2 id="partners-title" class="section__title section__title--center">НАШИ ПАРТНЁРЫ</h2>
+
+        <div class="partners-grid">
+          <div class="partner-item">
+            <img src="img/s7.png" alt="S7 Airlines" width="220" height="72" loading="lazy">
+          </div>
+          <div class="partner-item">
+            <img src="img/pegas.png" alt="Pegas Touristik" width="220" height="72" loading="lazy">
+          </div>
+          <div class="partner-item">
+            <img src="img/aero.png" alt="Aeroflot" width="220" height="72" loading="lazy">
+          </div>
+          <div class="partner-item">
+            <img src="img/coral.png" alt="Coral Travel" width="220" height="72" loading="lazy">
+          </div>
+          <div class="partner-item">
+            <img src="img/turkish.png" alt="Turkish Airlines" width="220" height="72" loading="lazy">
+          </div>
+          <div class="partner-item">
+            <img src="img/anex.png" alt="Anex" width="220" height="72" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand brand--light" href="index.html">
+          <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+          <span class="brand__name">VENTURE</span>
+        </a>
+        <p class="site-footer__desc">Помогаем открывать новые страны без лишних хлопот.</p>
+        <p class="site-footer__copy">© 2026 Туристический сервис “Venture”. Все права защищены.</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Навигация</h2>
+        <ul class="site-footer__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="directions.html">Направления</a></li>
+          <li><a href="services.html">Услуги</a></li>
+          <li><a href="blog.html">Блог</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Услуги</h2>
+        <ul class="site-footer__list">
+          <li><a href="services.html#tours">Подбор туров</a></li>
+          <li><a href="services.html#hotels">Бронирование отелей</a></li>
+          <li><a href="services.html#flights">Авиабилеты</a></li>
+          <li><a href="services.html#visas">Оформление виз</a></li>
+          <li><a href="services.html#insurance">Туристическая страховка</a></li>
+          <li><a href="services.html#transfers">Трансферы и экскурсии</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">МЫ В СОЦСЕТЯХ</h2>
+        <ul class="site-footer__list">
+          <li><a href="https://vk.com" target="_blank" rel="noopener">Vk</a></li>
+          <li><a href="https://t.me" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
