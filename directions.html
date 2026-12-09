@@ -451,10 +451,11 @@
         <div class="quiz-banner">
           <h2 id="quiz-title" class="quiz-banner__title">НЕ ЗНАЕТЕ ЧТО ВЫБРАТЬ?</h2>
           <p class="quiz-banner__text">Ответьте на 5 вопросов, и наш бот подберет идеальное путешествие под ваш бюджет и вкус.</p>
-          <a class="btn btn--quiz" href="quiz.html">Пройти тест</a>
+          <button id="open-quiz-btn" class="btn btn--quiz" type="button">Пройти тест</button>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">
@@ -502,5 +503,18 @@
       </div>
     </div>
   </footer>
+
+  <div id="quiz-modal" class="modal" hidden>
+    <div class="modal__backdrop" data-close-quiz></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+      <div class="quiz-modal__head">
+        <h2 id="quiz-modal-title" class="modal__title">Подбор идеального тура</h2>
+        <button id="close-quiz-btn" class="quiz-modal__close" type="button" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="quiz-body"></div>
+    </div>
+  </div>
+</body>
+
 </body>
 </html>

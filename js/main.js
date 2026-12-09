@@ -592,3 +592,197 @@ if (contactForm) {
     contactForm.reset();
   });
 }
+
+// Интерактивный тест по подбору тура
+const openQuizBtn = document.getElementById("open-quiz-btn");
+const quizModal = document.getElementById("quiz-modal");
+
+if (openQuizBtn && quizModal) {
+  const closeQuizBtn = document.getElementById("close-quiz-btn");
+  const quizBody = document.getElementById("quiz-body");
+
+  const quizQuestions = [
+    {
+      question: "1. Какой бюджет на человека вы рассматриваете?",
+      options: [
+        { text: "Бюджетный вариант — до 40 000 ₽", tag: "budget" },
+        { text: "Оптимальный — от 40 000 до 80 000 ₽", tag: "medium" },
+        { text: "Премиум и дальние страны — от 80 000 ₽", tag: "high" }
+      ]
+    },
+    {
+      question: "2. Какой формат отдыха вам ближе?",
+      options: [
+        { text: "Море, пляж и расслабление", tag: "beach" },
+        { text: "Экскурсии, архитектура и гастрономия", tag: "excursion" }
+      ]
+    },
+    {
+      question: "3. Готовы ли вы оформлять визу?",
+      options: [
+        { text: "Нет, хочу поехать без визы", tag: "novisa" },
+        { text: "Да, готов(а) оформить шенген или электронную визу", tag: "visa" }
+      ]
+    },
+    {
+      question: "4. Сколько времени готовы провести в перелёте?",
+      options: [
+        { text: "До 4 часов — хочется добраться быстрее", tag: "short" },
+        { text: "5 часов и дольше — ради экзотики или Европы", tag: "long" }
+      ]
+    },
+    {
+      question: "5. С кем вы планируете поездку?",
+      options: [
+        { text: "Вдвоём или в одиночку", tag: "couple" },
+        { text: "С семьёй или компанией друзей", tag: "family" }
+      ]
+    }
+  ];
+
+  const quizTours = [
+    {
+      title: "Россия (Сочи)",
+      price: "от 22 000 ₽",
+      desc: "Быстрый перелёт без виз и загранпаспорта: море, горы и развитая инфраструктура.",
+      link: "tour-russia.html",
+      tags: ["budget", "beach", "novisa", "short", "family"]
+    },
+    {
+      title: "Грузия (Тбилиси)",
+      price: "от 38 000 ₽",
+      desc: "Атмосферные улочки, горные пейзажи, знаменитая кухня и гостеприимство без визы.",
+      link: "tour-georgia.html",
+      tags: ["budget", "excursion", "novisa", "short", "couple"]
+    },
+    {
+      title: "Турция (Анталия)",
+      price: "от 45 000 ₽",
+      desc: "Идеальный пляжный отдых по системе «всё включено» всего в 3 часах полёта.",
+      link: "tour.html",
+      tags: ["medium", "beach", "novisa", "short", "family"]
+    },
+    {
+      title: "ОАЭ (Дубай)",
+      price: "от 78 000 ₽",
+      desc: "Восточная роскошь, тёплый залив, небоскрёбы и шопинг мирового уровня.",
+      link: "tour-uae.html",
+      tags: ["medium", "beach", "novisa", "long", "couple"]
+    },
+    {
+      title: "Италия (Рим)",
+      price: "от 85 000 ₽",
+      desc: "Насыщенная экскурсионная программа: Колизей, Ватикан и лучшая итальянская кухня.",
+      link: "tour-italy.html",
+      tags: ["high", "excursion", "visa", "short", "couple"]
+    },
+    {
+      title: "Таиланд (Пхукет)",
+      price: "от 92 000 ₽",
+      desc: "Тропические пляжи, острова, экзотические фрукты и отдых без визы до 60 дней.",
+      link: "tour-thailand.html",
+      tags: ["high", "beach", "novisa", "long", "couple"]
+    },
+    {
+      title: "Мальдивы (Мале)",
+      price: "от 180 000 ₽",
+      desc: "Уединённые виллы у океана, белоснежный песок и полный релакс вдали от суеты.",
+      link: "tour-maldives.html",
+      tags: ["high", "beach", "novisa", "long", "couple"]
+    }
+  ];
+
+  let currentStep = 0;
+  let userAnswers = [];
+
+  function renderQuestion() {
+    const q = quizQuestions[currentStep];
+    quizBody.innerHTML = `
+      <p class="quiz-progress">Вопрос ${currentStep + 1} из ${quizQuestions.length}</p>
+      <p class="quiz-question">${q.question}</p>
+      <div class="quiz-options">
+        ${q.options
+          .map(
+            (opt) =>
+              `<button type="button" class="quiz-option-btn" data-tag="${opt.tag}">${opt.text}</button>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    quizBody.querySelectorAll(".quiz-option-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        userAnswers.push(btn.dataset.tag);
+        currentStep += 1;
+        if (currentStep < quizQuestions.length) {
+          renderQuestion();
+        } else {
+          renderResult();
+        }
+      });
+    });
+  }
+
+  function renderResult() {
+    let bestTour = quizTours[0];
+    let bestScore = -1;
+
+    quizTours.forEach((tour) => {
+      let score = tour.tags.filter((tag) => userAnswers.includes(tag)).length;
+      // Приоритет по бюджету и визе, чтобы результат был точнее
+      if (userAnswers.includes("budget") && tour.tags.includes("budget")) score += 2;
+      if (userAnswers.includes("novisa") && tour.tags.includes("novisa")) score += 2;
+      if (score > bestScore) {
+        bestScore = score;
+        bestTour = tour;
+      }
+    });
+
+    quizBody.innerHTML = `
+      <p class="quiz-progress">Готово! Мы подобрали направление:</p>
+      <div class="quiz-result">
+        <h3 class="quiz-result__title">${bestTour.title}</h3>
+        <p class="quiz-result__price">${bestTour.price}</p>
+        <p class="quiz-result__desc">${bestTour.desc}</p>
+      </div>
+      <div class="modal__actions">
+        <a href="${bestTour.link}" class="btn btn--accent">Смотреть тур</a>
+        <button type="button" id="restart-quiz-btn" class="btn btn--ghost">Пройти заново</button>
+      </div>
+    `;
+
+    document.getElementById("restart-quiz-btn").addEventListener("click", startQuiz);
+  }
+
+  function startQuiz() {
+    currentStep = 0;
+    userAnswers = [];
+    renderQuestion();
+  }
+
+  function openQuizModal() {
+    startQuiz();
+    quizModal.hidden = false;
+    if (closeQuizBtn) closeQuizBtn.focus();
+  }
+
+  function closeQuizModal() {
+    quizModal.hidden = true;
+    openQuizBtn.focus();
+  }
+
+  openQuizBtn.addEventListener("click", openQuizModal);
+  if (closeQuizBtn) closeQuizBtn.addEventListener("click", closeQuizModal);
+
+  quizModal.addEventListener("click", (event) => {
+    if (event.target.hasAttribute("data-close-quiz")) {
+      closeQuizModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !quizModal.hidden) {
+      closeQuizModal();
+    }
+  });
+}
