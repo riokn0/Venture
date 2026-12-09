@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — VENTURE</title>
+  <meta name="description" content="Свяжитесь с командой VENTURE: форма обратной связи, телефон, мессенджеры, адрес офиса и ответы на частые вопросы.">
+  <link rel="canonical" href="https://example.github.io/project-name/contacts.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+        <span class="brand__name">VENTURE</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Меню
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="directions.html">Направления</a></li>
+          <li><a class="site-nav__link" href="services.html">Услуги</a></li>
+          <li><a class="site-nav__link" href="blog.html">Блог</a></li>
+          <li><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li><a class="site-nav__link is-active" href="contacts.html" aria-current="page">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Блок 1. Форма обратной связи и контактная информация -->
+    <section class="page-hero contacts-hero" aria-labelledby="contacts-title">
+      <div class="container">
+        <h1 id="contacts-title" class="page-hero__title">МЫ ВСЕГДА НА СВЯЗИ</h1>
+        <p class="page-hero__subtitle">
+          Задайте вопрос, оставьте заявку или просто напишите нам — ответим в течение 15 минут.
+        </p>
+
+        <div class="contacts-grid">
+          <form id="contact-form" class="contact-form" novalidate>
+            <h2 class="contact-form__heading">Форма обратной связи</h2>
+
+            <div class="form-field">
+              <label class="form-field__label" for="contact-name">Имя и фамилия</label>
+              <input
+                id="contact-name"
+                name="contactName"
+                class="form-field__input"
+                type="text"
+                placeholder="Анна Смирнова"
+                autocomplete="name"
+              >
+              <p class="form-field__error" data-error-for="contact-name" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="contact-channel">Email или телефон</label>
+              <input
+                id="contact-channel"
+                name="contactChannel"
+                class="form-field__input"
+                type="text"
+                placeholder="anna@example.com или +7 (999) 123-45-67"
+              >
+              <p class="form-field__error" data-error-for="contact-channel" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="contact-topic">Тема обращения</label>
+              <select id="contact-topic" name="contactTopic" class="form-field__input">
+                <option value="">Выберите тему</option>
+                <option value="Подбор тура">Подбор тура</option>
+                <option value="Оформление бронирования">Оформление бронирования</option>
+                <option value="Визы и документы">Визы и документы</option>
+                <option value="Дополнительные услуги">Дополнительные услуги</option>
+              </select>
+              <p class="form-field__error" data-error-for="contact-topic" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="contact-message">Сообщение</label>
+              <textarea
+                id="contact-message"
+                name="contactMessage"
+                class="form-field__input contact-form__textarea"
+                rows="4"
+                placeholder="Напишите даты поездки, направление или ваш вопрос"
+              ></textarea>
+              <p class="form-field__error" data-error-for="contact-message" role="alert"></p>
+            </div>
+
+            <button class="btn btn--accent contact-form__submit" type="submit">
+              Заказать обратный звонок
+            </button>
+
+            <p id="contact-feedback" class="contact-form__feedback" role="status" aria-live="polite"></p>
+            <p class="booking-summary__demo-note">
+              Учебная демонстрация: данные проверяются в браузере, реальная отправка на сервер не выполняется.
+            </p>
+          </form>
+
+          <aside class="contact-info" aria-label="Контактная информация">
+            <h2 class="contact-info__heading">Контактная информация</h2>
+
+            <div class="contact-info__item">
+              <h3 class="contact-info__label">ТЕЛЕФОН:</h3>
+              <p class="contact-info__value">+7 (800) 123-45-67</p>
+              <p class="contact-info__note">Для звонков по России бесплатно</p>
+            </div>
+
+            <div class="contact-info__item">
+              <h3 class="contact-info__label">WHATSAPP / TELEGRAM:</h3>
+              <p class="contact-info__value">+7 (999) 123-45-67</p>
+              <p class="contact-info__note">Для быстрых вопросов в мессенджерах</p>
+            </div>
+
+            <div class="contact-info__item">
+              <h3 class="contact-info__label">EMAIL:</h3>
+              <p class="contact-info__value">INFO@MIDPUTEV.RU</p>
+              <p class="contact-info__note">Для официальных запросов и документов</p>
+            </div>
+
+            <div class="contact-info__item">
+              <h3 class="contact-info__label">ОФИС:</h3>
+              <p class="contact-info__value">Г. МОСКВА, УЛ. ТВЕРСКАЯ, Д. 15, ОФИС 402</p>
+              <p class="contact-info__note">Пн–Пт 9:00–20:00, Сб–Вс 10:00–18:00</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 2. Карта проезда -->
+    <section class="map-band" aria-label="Карта расположения офиса">
+      <div class="container">
+        <div class="map-frame">
+          <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Aa8e50d8c98799e3b23d34bf3bf313cb8c3849f7c1da67a046988f100b6733503&amp;source=constructor" width="820" height="460" frameborder="0"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 3. Частые вопросы -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container faq-block">
+        <h2 id="faq-title" class="section__title">ЧАСТЫЕ ВОПРОСЫ</h2>
+
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3 class="faq-item__q">КАК БЫСТРО ВЫ ОТВЕЧАЕТЕ?</h3>
+            <p class="faq-item__a">
+              В рабочие часы — в течение 15 минут. В нерабочее — утром в ближайший час. Если у вас срочный вопрос по поездке — звоните по горячей линии, она работает 24/7.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-item__q">МОЖНО ЛИ ПРИЕХАТЬ В ОФИС БЕЗ ЗАПИСИ?</h3>
+            <p class="faq-item__a">
+              Да, мы всегда рады гостям в рабочее время. Но лучше заранее написать менеджеру, чтобы мы подготовили подборку под ваш запрос.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-item__q">КУДА ПИСАТЬ, ЕСЛИ Я УЖЕ НА ОТДЫХЕ И ВОЗНИКЛА ПРОБЛЕМА?</h3>
+            <p class="faq-item__a">
+              В Telegram или по экстренному номеру. Это самый быстрый способ связаться с нами.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-item__q">ВЫ РАБОТАЕТЕ С ЮРИДИЧЕСКИМИ ЛИЦАМИ?</h3>
+            <p class="faq-item__a">
+              Да, мы готовы заключить договор и выставить счёт на организацию. По всем вопросам закупок и корпоративных поездок пишите на почту.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand brand--light" href="index.html">
+          <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+          <span class="brand__name">VENTURE</span>
+        </a>
+        <p class="site-footer__desc">Помогаем открывать новые страны без лишних хлопот.</p>
+        <p class="site-footer__copy">© 2026 Туристический сервис “Venture”. Все права защищены.</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Навигация</h2>
+        <ul class="site-footer__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="directions.html">Направления</a></li>
+          <li><a href="services.html">Услуги</a></li>
+          <li><a href="blog.html">Блог</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Услуги</h2>
+        <ul class="site-footer__list">
+          <li><a href="services.html#tours">Подбор туров</a></li>
+          <li><a href="services.html#hotels">Бронирование отелей</a></li>
+          <li><a href="services.html#flights">Авиабилеты</a></li>
+          <li><a href="services.html#visas">Оформление виз</a></li>
+          <li><a href="services.html#insurance">Туристическая страховка</a></li>
+          <li><a href="services.html#transfers">Трансферы и экскурсии</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">МЫ В СОЦСЕТЯХ</h2>
+        <ul class="site-footer__list">
+          <li><a href="https://vk.com" target="_blank" rel="noopener">Vk</a></li>
+          <li><a href="https://t.me" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
