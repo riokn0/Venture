@@ -147,7 +147,6 @@ a {
   border-bottom-color: #ffffff;
 }
 
-/* --- Главный экран (Главная страница) --- */
 .hero {
   position: relative;
   min-height: 460px;
@@ -266,7 +265,6 @@ a {
   background-color: var(--color-bg-alt);
 }
 
-/* --- Секции и карточки --- */
 .section {
   padding-block: 56px;
 }
@@ -356,7 +354,6 @@ a {
   text-align: center;
 }
 
-/* --- Блок «Почему мы?» --- */
 .benefits-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -383,7 +380,6 @@ a {
   color: var(--color-muted);
 }
 
-/* --- Страница направлений (Hero & Search) --- */
 .page-hero {
   padding-block: 40px 32px;
   text-align: center;
@@ -471,7 +467,6 @@ a {
   min-height: 1.4em;
 }
 
-/* --- Подробные карточки каталога --- */
 .cards-grid--4 {
   grid-template-columns: 1fr;
 }
@@ -613,7 +608,6 @@ a {
   opacity: 1;
 }
 
-/* --- Адаптивность --- */
 @media (min-width: 600px) {
   .cards-grid--4 {
     grid-template-columns: repeat(2, 1fr);
@@ -848,7 +842,6 @@ a {
   }
 }
 
-/* --- Страница оформления бронирования --- */
 .booking-head {
   text-align: center;
   margin-bottom: 36px;
@@ -1083,7 +1076,6 @@ a {
   color: var(--color-muted);
 }
 
-/* Модальное окно */
 .modal[hidden] {
   display: none;
 }
@@ -1144,7 +1136,6 @@ a {
   }
 }
 
-/* --- Страница услуг и модальное окно услуги --- */
 .services-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1258,7 +1249,6 @@ a {
   }
 }
 
-/* --- Страница «О нас» --- */
 .about-hero {
   min-height: 360px;
 }
@@ -1361,7 +1351,6 @@ a {
   }
 }
 
-/* --- Страница блога --- */
 .blog-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1575,7 +1564,6 @@ a {
   object-fit: cover;
 }
 
-/* Блок частых вопросов */
 .faq-block {
   max-width: 960px;
 }
@@ -1609,7 +1597,6 @@ a {
   }
 }
 
-/* --- «Воздух», ритм и аккуратная глубина --- */
 :root {
   --shadow-soft: 0 6px 24px rgba(11, 79, 86, 0.05);
   --shadow-card: 0 4px 16px rgba(28, 36, 38, 0.04);
@@ -1639,7 +1626,6 @@ body {
   line-height: 1.6;
 }
 
-/* Больше внутреннего пространства в карточках и блоках */
 .cards-grid,
 .services-grid,
 .benefits-grid,
@@ -1677,7 +1663,6 @@ body {
   padding: 32px 26px;
 }
 
-/* Комфортная длина строки для абзацев */
 .tour-text-block p,
 .faq-item__a {
   line-height: 1.68;

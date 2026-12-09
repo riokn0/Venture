@@ -99,6 +99,28 @@ if (catalogForm) {
   const priceSelect = document.getElementById('filter-price');
   const countrySelect = document.getElementById('filter-country');
   const resetBtn = document.getElementById('reset-filters');
+  const loadMoreBtn = document.getElementById('load-more-btn');
+  const extraCards = catalogCards.slice(12);
+
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', () => {
+      extraCards.forEach((card) => {
+        card.hidden = false;
+      });
+      loadMoreBtn.parentElement.hidden = true;
+    });
+  }
+
+  resetBtn.addEventListener('click', () => {
+    catalogForm.reset();
+    catalogCards.forEach((card, index) => {
+      card.hidden = index >= 12;
+    });
+    if (loadMoreBtn) {
+      loadMoreBtn.parentElement.hidden = false;
+    }
+    filterStatus.textContent = '';
+  });
   const filterStatus = document.getElementById('filter-status');
   const catalogCards = Array.from(document.querySelectorAll('#catalog-grid .card'));
 
