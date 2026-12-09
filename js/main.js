@@ -93,6 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // Фильтрация на странице Направлений
+// Фильтрация на странице Направлений
 const catalogForm = document.getElementById('catalog-filter-form');
 if (catalogForm) {
   const searchInput = document.getElementById('search-input');
@@ -100,6 +101,8 @@ if (catalogForm) {
   const countrySelect = document.getElementById('filter-country');
   const resetBtn = document.getElementById('reset-filters');
   const loadMoreBtn = document.getElementById('load-more-btn');
+  const filterStatus = document.getElementById('filter-status');
+  const catalogCards = Array.from(document.querySelectorAll('#catalog-grid .card'));
   const extraCards = catalogCards.slice(12);
 
   if (loadMoreBtn) {
@@ -110,19 +113,6 @@ if (catalogForm) {
       loadMoreBtn.parentElement.hidden = true;
     });
   }
-
-  resetBtn.addEventListener('click', () => {
-    catalogForm.reset();
-    catalogCards.forEach((card, index) => {
-      card.hidden = index >= 12;
-    });
-    if (loadMoreBtn) {
-      loadMoreBtn.parentElement.hidden = false;
-    }
-    filterStatus.textContent = '';
-  });
-  const filterStatus = document.getElementById('filter-status');
-  const catalogCards = Array.from(document.querySelectorAll('#catalog-grid .card'));
 
   function filterCatalog() {
     const query = searchInput.value.trim().toLowerCase();
@@ -137,16 +127,13 @@ if (catalogForm) {
       const price = Number(card.dataset.price || 0);
       const visa = (card.dataset.visa || '').toLowerCase();
 
-      // Проверка поиска
       const matchesQuery = !query || country.includes(query) || title.includes(query);
 
-      // Проверка цены
       let matchesPrice = true;
       if (priceVal === 'under-30') matchesPrice = price < 30000;
       else if (priceVal === '30-60') matchesPrice = price >= 30000 && price <= 60000;
       else if (priceVal === 'over-60') matchesPrice = price > 60000;
 
-      // Проверка визы
       let matchesVisa = true;
       if (visaVal !== 'all') matchesVisa = visa === visaVal;
 
@@ -154,6 +141,11 @@ if (catalogForm) {
       card.hidden = !isMatch;
       if (isMatch) visibleCount++;
     });
+
+    // Скрываем кнопку "Показать ещё" во время активного поиска/фильтрации
+    if (loadMoreBtn) {
+      loadMoreBtn.parentElement.hidden = true;
+    }
 
     if (visibleCount === 0) {
       filterStatus.textContent = 'По вашему запросу ничего не найдено. Попробуйте сбросить фильтры.';
@@ -171,13 +163,21 @@ if (catalogForm) {
 
   priceSelect.addEventListener('change', filterCatalog);
   countrySelect.addEventListener('change', filterCatalog);
+  searchInput.addEventListener('input', filterCatalog);
+
 
   resetBtn.addEventListener('click', () => {
     catalogForm.reset();
-    catalogCards.forEach(card => card.hidden = false);
+    catalogCards.forEach((card, index) => {
+      card.hidden = index >= 12;
+    });
+    if (loadMoreBtn && extraCards.length > 0) {
+      loadMoreBtn.parentElement.hidden = false;
+    }
     filterStatus.textContent = '';
   });
 }
+
 
 const thumbButtons = Array.from(document.querySelectorAll(".thumb-btn"));
 const mainTourImg = document.getElementById("tour-main-img");
