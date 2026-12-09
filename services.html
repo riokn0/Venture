@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Услуги — VENTURE</title>
+  <meta name="description" content="Отдельные туристические услуги: подбор авиабилетов, бронирование отелей, страховка, визовая поддержка, трансферы и экскурсии.">
+  <link rel="canonical" href="https://example.github.io/project-name/services.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+        <span class="brand__name">VENTURE</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Меню
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="directions.html">Направления</a></li>
+          <li><a class="site-nav__link is-active" href="services.html" aria-current="page">Услуги</a></li>
+          <li><a class="site-nav__link" href="blog.html">Блог</a></li>
+          <li><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Блок 1. Вводный блок -->
+    <section class="page-hero" aria-labelledby="services-hero-title">
+      <div class="container">
+        <h1 id="services-hero-title" class="page-hero__title">СОБЕРИТЕ ПОЕЗДКУ ПОД СЕБЯ</h1>
+        <p class="page-hero__subtitle">
+          Нужен только отель? Или билеты и страховка? Выберите нужные услуги — мы возьмём на себя все организационные вопросы.
+        </p>
+      </div>
+    </section>
+
+    <!-- Блок 2. Сетка услуг -->
+    <section class="section" aria-labelledby="our-services-title">
+      <div class="container">
+        <h2 id="our-services-title" class="section__title">НАШИ УСЛУГИ</h2>
+
+        <div class="services-grid">
+          <article id="flights" class="service-card">
+            <button
+              class="service-card__trigger"
+              type="button"
+              data-service-title="Авиабилеты"
+              data-service-price="от 3 500 ₽"
+              data-service-desc="Подберём прямые или стыковочные рейсы с учётом удобного времени вылета, правил провоза багажа и выбора мест в салоне."
+              data-service-details="Срок подбора: до 2 часов. Помогаем сравнить тарифы с ручной кладью и багажом, а также подобрать удобные стыковки."
+            >
+              <span class="service-card__icon" aria-hidden="true">
+                <img src="img/самолет.png" alt="" width="44" height="44">
+              </span>
+              <h3 class="service-card__title">Авиабилеты</h3>
+              <p class="service-card__desc">
+                Подберём прямые или стыковочные рейсы. Поможем с багажом и выбором места.
+              </p>
+              <span class="service-card__price">от 3 500 ₽</span>
+            </button>
+          </article>
+
+          <article id="hotels" class="service-card">
+            <button
+              class="service-card__trigger"
+              type="button"
+              data-service-title="Бронирование отелей"
+              data-service-price="от 2 000 ₽ / сутки"
+              data-service-desc="Подберём размещение от аккуратных апартаментов до пятизвёздочных курортов с проверкой отзывов, локации и условий отмены."
+              data-service-details="Учитываем тип питания (завтраки, полупансион, всё включено), расстояние до моря или центра и требования к размещению."
+            >
+              <span class="service-card__icon" aria-hidden="true">
+                <img src="img/отель.png" alt="" width="44" height="44">
+              </span>
+              <h3 class="service-card__title">Бронирование отелей</h3>
+              <p class="service-card__desc">
+                От бюджетных апартаментов до пятизвёздочных курортов. Работаем с проверенными базами.
+              </p>
+              <span class="service-card__price">от 2 000 ₽ / сутки</span>
+            </button>
+          </article>
+
+          <article id="insurance" class="service-card">
+            <button
+              class="service-card__trigger"
+              type="button"
+              data-service-title="Страховка"
+              data-service-price="от 500 ₽"
+              data-service-desc="Оформим полис с медицинским покрытием для поездки за рубеж или по стране, с опциями защиты от отмены поездки и утери багажа."
+              data-service-details="Можно добавить активный отдых, спорт или расширенное покрытие в зависимости от маршрута и длительности поездки."
+            >
+              <span class="service-card__icon" aria-hidden="true">
+                <img src="img/щит.png" alt="" width="44" height="44">
+              </span>
+              <h3 class="service-card__title">Страховка</h3>
+              <p class="service-card__desc">
+                Медицинское покрытие, защита от отмены рейса и потери багажа.
+              </p>
+              <span class="service-card__price">от 500 ₽</span>
+            </button>
+          </article>
+
+          <article id="visas" class="service-card">
+            <button
+              class="service-card__trigger"
+              type="button"
+              data-service-title="Визовая поддержка"
+              data-service-price="от 4 500 ₽"
+              data-service-desc="Сориентируем по требованиям консульства, поможем собрать комплект документов, заполнить анкету и подготовиться к подаче."
+              data-service-details="Проверяем сроки действия паспорта, справки и бронь маршрута, чтобы снизить риск отказа из-за технических ошибок."
+            >
+              <span class="service-card__icon" aria-hidden="true">
+                <img src="img/паспорт.png" alt="" width="44" height="44">
+              </span>
+              <h3 class="service-card__title">Визовая поддержка</h3>
+              <p class="service-card__desc">
+                Поможем собрать пакет документов, заполнить анкеты и записаться на подачу.
+              </p>
+              <span class="service-card__price">от 4 500 ₽</span>
+            </button>
+          </article>
+
+          <article id="transfers" class="service-card">
+            <button
+              class="service-card__trigger"
+              type="button"
+              data-service-title="Трансфер"
+              data-service-price="от 1 500 ₽"
+              data-service-desc="Организуем встречу в аэропорту, на вокзале или у отеля и поездку до нужного адреса без поиска транспорта на месте."
+              data-service-details="Подбираем автомобиль под количество пассажиров и багажа, включая поездки в соседние города и курорты."
+            >
+              <span class="service-card__icon" aria-hidden="true">
+                <img src="img/машина.png" alt="" width="44" height="44">
+              </span>
+              <h3 class="service-card__title">Трансфер</h3>
+              <p class="service-card__desc">
+                Встретим в аэропорту с табличкой и довезём до отеля в комфортном авто.
+              </p>
+              <span class="service-card__price">от 1 500 ₽</span>
+            </button>
+          </article>
+
+          <article id="tours" class="service-card">
+            <button
+              class="service-card__trigger"
+              type="button"
+              data-service-title="Экскурсии"
+              data-service-price="от 2 000 ₽"
+              data-service-desc="Подберём индивидуальные прогулки и небольшие групповые маршруты с гидами, которые хорошо знают историю и локальный ритм места."
+              data-service-details="Можно составить маршрут под темп семьи с детьми, любителей архитектуры, гастрономии или природных локаций."
+            >
+              <span class="service-card__icon" aria-hidden="true">
+                <img src="img/карта.png" alt="" width="44" height="44">
+              </span>
+              <h3 class="service-card__title">Экскурсии</h3>
+              <p class="service-card__desc">
+                Индивидуальные и групповые прогулки с русскоговорящими гидами.
+              </p>
+              <span class="service-card__price">от 2 000 ₽</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 3. Индивидуальный запрос -->
+    <section class="section section--alt" aria-labelledby="custom-service-title">
+      <div class="container">
+        <div class="custom-request-box">
+          <h2 id="custom-service-title" class="custom-request-box__title">НЕ НАШЛИ НУЖНУЮ УСЛУГУ?</h2>
+          <a class="btn btn--accent" href="contacts.html">Написать менеджеру</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="service-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="service-modal-title" hidden>
+    <div class="modal__backdrop" data-close-service-modal></div>
+    <div class="modal__dialog">
+      <p id="service-modal-price" class="service-modal__price"></p>
+      <h2 id="service-modal-title" class="modal__title"></h2>
+      <p id="service-modal-desc" class="modal__text"></p>
+      <p id="service-modal-details" class="service-modal__details"></p>
+      <p class="booking-summary__demo-note">
+        Учебная демонстрация: расчёт точных условий выполняется после заполнения заявки.
+      </p>
+      <div class="modal__actions">
+        <a class="btn btn--accent" href="booking.html">Перейти к оформлению</a>
+        <button id="close-service-modal-btn" class="btn btn--ghost" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand brand--light" href="index.html">
+          <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+          <span class="brand__name">VENTURE</span>
+        </a>
+        <p class="site-footer__desc">Помогаем открывать новые страны без лишних хлопот.</p>
+        <p class="site-footer__copy">© 2026 Туристический сервис “Venture”. Все права защищены.</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Навигация</h2>
+        <ul class="site-footer__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="directions.html">Направления</a></li>
+          <li><a href="services.html">Услуги</a></li>
+          <li><a href="blog.html">Блог</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Услуги</h2>
+        <ul class="site-footer__list">
+          <li><a href="services.html#tours">Подбор туров</a></li>
+          <li><a href="services.html#hotels">Бронирование отелей</a></li>
+          <li><a href="services.html#flights">Авиабилеты</a></li>
+          <li><a href="services.html#visas">Оформление виз</a></li>
+          <li><a href="services.html#insurance">Туристическая страховка</a></li>
+          <li><a href="services.html#transfers">Трансферы и экскурсии</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">МЫ В СОЦСЕТЯХ</h2>
+        <ul class="site-footer__list">
+          <li><a href="https://vk.com" target="_blank" rel="noopener">Vk</a></li>
+          <li><a href="https://t.me" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
