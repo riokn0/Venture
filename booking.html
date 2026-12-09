@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оформление бронирования — VENTURE</title>
+  <meta name="description" content="Заполнение данных туриста, выбор дополнительных услуг и способа оплаты для предварительного бронирования тура в Анталию.">
+  <link rel="canonical" href="https://example.github.io/project-name/booking.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+        <span class="brand__name">VENTURE</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Меню
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="directions.html">Направления</a></li>
+          <li><a class="site-nav__link" href="services.html">Услуги</a></li>
+          <li><a class="site-nav__link" href="blog.html">Блог</a></li>
+          <li><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="booking-title">
+      <div class="container">
+        <div class="booking-head">
+          <h1 id="booking-title" class="booking-head__title">ОФОРМЛЕНИЕ БРОНИРОВАНИЯ</h1>
+          <p class="booking-head__subtitle">ОСТАЛОСЬ ВСЕГО 3 ШАГА ДО ВАШЕГО ОТПУСКА</p>
+          <div class="booking-steps" aria-hidden="true">
+            <span class="booking-steps__dot is-active"></span>
+            <span class="booking-steps__line"></span>
+            <span class="booking-steps__dot"></span>
+            <span class="booking-steps__line"></span>
+            <span class="booking-steps__dot"></span>
+          </div>
+        </div>
+
+        <form id="booking-form" class="booking-layout" novalidate>
+          <div class="booking-main">
+            <!-- Блок 1. Данные главного туриста -->
+            <fieldset class="booking-group">
+              <legend class="booking-group__title">Информация о главном туристе</legend>
+
+              <div class="form-field">
+                <label class="form-field__label" for="tourist-name">Фамилия и Имя</label>
+                <input
+                  id="tourist-name"
+                  name="touristName"
+                  class="form-field__input"
+                  type="text"
+                  placeholder="Иванов Иван"
+                  autocomplete="name"
+                >
+                <p class="form-field__error" data-error-for="tourist-name" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="tourist-birth">Дата рождения</label>
+                <input
+                  id="tourist-birth"
+                  name="touristBirth"
+                  class="form-field__input"
+                  type="date"
+                >
+                <p class="form-field__error" data-error-for="tourist-birth" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="tourist-passport">Номер загранпаспорта</label>
+                <input
+                  id="tourist-passport"
+                  name="touristPassport"
+                  class="form-field__input"
+                  type="text"
+                  placeholder="75 1234567"
+                >
+                <p class="form-field__error" data-error-for="tourist-passport" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="tourist-passport-exp">Срок действия паспорта</label>
+                <input
+                  id="tourist-passport-exp"
+                  name="touristPassportExp"
+                  class="form-field__input"
+                  type="date"
+                >
+                <p class="form-field__error" data-error-for="tourist-passport-exp" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="tourist-phone">Номер телефона</label>
+                <input
+                  id="tourist-phone"
+                  name="touristPhone"
+                  class="form-field__input"
+                  type="tel"
+                  placeholder="+7 (999) 123-45-67"
+                  autocomplete="tel"
+                >
+                <p class="form-field__error" data-error-for="tourist-phone" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="tourist-email">Email</label>
+                <input
+                  id="tourist-email"
+                  name="touristEmail"
+                  class="form-field__input"
+                  type="email"
+                  placeholder="name@example.com"
+                  autocomplete="email"
+                >
+                <p class="form-field__error" data-error-for="tourist-email" role="alert"></p>
+              </div>
+            </fieldset>
+
+            <!-- Блок 2. Дополнительные путешественники -->
+            <div class="booking-group">
+              <p class="booking-group__hint">
+                Едете с кем-то? Добавьте данные остальных путешественников.
+              </p>
+              <button id="add-companion-btn" class="btn btn--ghost" type="button">
+                Добавить туриста
+              </button>
+              <div id="companions-container" class="companions-list"></div>
+            </div>
+
+            <!-- Блок 3. Дополнительные услуги -->
+            <fieldset class="booking-group">
+              <legend class="booking-group__title">Дополнительные услуги</legend>
+
+              <label class="choice-item">
+                <input class="extra-service-checkbox" type="checkbox" name="extras" value="5000" data-label="Трансфер бизнес-класса">
+                <span>Трансфер бизнес-класса (+ 5 000 ₽)</span>
+              </label>
+
+              <label class="choice-item">
+                <input class="extra-service-checkbox" type="checkbox" name="extras" value="1200" data-label="Страховка «Активный отдых»">
+                <span>Страховка «Активный отдых» (+ 1 200 ₽)</span>
+              </label>
+
+              <label class="choice-item">
+                <input class="extra-service-checkbox" type="checkbox" name="extras" value="900" data-label="Выбор места в самолёте">
+                <span>Выбор места в самолёте (+ 900 ₽)</span>
+              </label>
+
+              <label class="choice-item">
+                <input class="extra-service-checkbox" type="checkbox" name="extras" value="3500" data-label="Экскурсия «Древние города»">
+                <span>Экскурсия «Древние города» (+ 3 500 ₽)</span>
+              </label>
+            </fieldset>
+
+            <!-- Блок 4. Способ оплаты -->
+            <fieldset class="booking-group">
+              <legend class="booking-group__title">Способ оплаты</legend>
+
+              <label class="choice-item">
+                <input type="radio" name="paymentMethod" value="Банковская карта (Visa, MasterCard, МИР)" checked>
+                <span>Банковская карта (Visa, MasterCard, МИР)</span>
+              </label>
+
+              <label class="choice-item">
+                <input type="radio" name="paymentMethod" value="СБП (Система быстрых платежей)">
+                <span>СБП (Система быстрых платежей)</span>
+              </label>
+
+              <label class="choice-item">
+                <input type="radio" name="paymentMethod" value="Рассрочка (взнос от 50 000 ₽)">
+                <span>Рассрочка (взнос от 50 000 ₽)</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <!-- Боковая сводка заказа -->
+          <aside class="booking-summary" aria-label="Сводка заказа">
+            <h2 class="booking-summary__title">ВАШ ЗАКАЗ</h2>
+            <p class="booking-summary__tour">Турция, Анталья. Отель IC Hotels Airport 5*</p>
+
+            <ul class="booking-summary__details">
+              <li>Даты: 15 июн – 22 июн (7 ночей)</li>
+              <li>Гости: 2 взрослых</li>
+              <li>Питание: всё включено</li>
+            </ul>
+
+            <div class="booking-summary__calc">
+              <div class="booking-summary__row">
+                <span>Тур (2 чел.):</span>
+                <span id="base-tour-price">75 000 ₽</span>
+              </div>
+              <div class="booking-summary__row">
+                <span>Доп. услуги:</span>
+                <span id="extras-price">0 ₽</span>
+              </div>
+            </div>
+
+            <div class="booking-summary__total-wrap">
+              <span class="booking-summary__total-label">Итого к оплате:</span>
+              <strong id="total-price" class="booking-summary__total-val">75 000 ₽</strong>
+            </div>
+
+            <button class="btn btn--accent booking-summary__submit" type="submit">
+              Забронировать
+            </button>
+
+            <p id="form-summary-error" class="booking-summary__error" role="status" aria-live="polite"></p>
+            <p class="booking-summary__demo-note">
+              Учебная демонстрация: реальная оплата и отправка на сервер не выполняются.
+            </p>
+          </aside>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальное окно успешного бронирования -->
+  <div id="booking-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog">
+      <h2 id="modal-title" class="modal__title">Бронирование успешно оформлено</h2>
+      <p id="modal-summary-text" class="modal__text">
+        Учебная имитация заявки выполнена. Данные проверены на стороне клиента.
+      </p>
+      <div class="modal__actions">
+        <a class="btn btn--primary" href="tour.html">Вернуться на страницу тура</a>
+        <button id="close-modal-btn" class="btn btn--ghost" type="button">Закрыть окно</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand brand--light" href="index.html">
+          <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+          <span class="brand__name">VENTURE</span>
+        </a>
+        <p class="site-footer__desc">Помогаем открывать новые страны без лишних хлопот.</p>
+        <p class="site-footer__copy">© 2026 Туристический сервис “Venture”. Все права защищены.</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Навигация</h2>
+        <ul class="site-footer__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="directions.html">Направления</a></li>
+          <li><a href="services.html">Услуги</a></li>
+          <li><a href="blog.html">Блог</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Услуги</h2>
+        <ul class="site-footer__list">
+          <li><a href="services.html#tours">Подбор туров</a></li>
+          <li><a href="services.html#hotels">Бронирование отелей</a></li>
+          <li><a href="services.html#flights">Авиабилеты</a></li>
+          <li><a href="services.html#visas">Оформление виз</a></li>
+          <li><a href="services.html#insurance">Туристическая страховка</a></li>
+          <li><a href="services.html#transfers">Трансферы и экскурсии</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">МЫ В СОЦСЕТЯХ</h2>
+        <ul class="site-footer__list">
+          <li><a href="https://vk.com" target="_blank" rel="noopener">Vk</a></li>
+          <li><a href="https://t.me" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
