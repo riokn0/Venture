@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Направления и туры — VENTURE</title>
+  <meta name="description" content="Полный каталог направлений для путешествий: фильтрация по странам, ценам и сезону. Выберите идеальный тур с подробным описанием виз и цен.">
+  <link rel="canonical" href="https://example.github.io/project-name/directions.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+        <span class="brand__name">VENTURE</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        Меню
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link is-active" href="directions.html" aria-current="page">Направления</a></li>
+          <li><a class="site-nav__link" href="services.html">Услуги</a></li>
+          <li><a class="site-nav__link" href="blog.html">Блог</a></li>
+          <li><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Блок 1. Поиск и фильтры -->
+    <section class="page-hero" aria-labelledby="directions-title">
+      <div class="container">
+        <h1 id="directions-title" class="page-hero__title">КУДА ОТПРАВИМСЯ?</h1>
+        <p class="page-hero__subtitle">Выберите страну, сезон и тип отдыха — мы подберем лучшие варианты</p>
+
+        <form id="catalog-filter-form" class="catalog-search" novalidate>
+          <div class="catalog-search__main">
+            <label class="visually-hidden" for="search-input">Поиск по городу и стране</label>
+            <input 
+              id="search-input" 
+              name="query" 
+              type="search" 
+              placeholder="Поиск по городу и стране..." 
+              autocomplete="off"
+            >
+            <button class="btn btn--accent" type="submit">НАЙТИ</button>
+          </div>
+
+          <div class="catalog-search__filters">
+            <div class="filter-select">
+              <label class="visually-hidden" for="filter-price">Фильтр по цене</label>
+              <select id="filter-price" name="price">
+                <option value="all">По цене</option>
+                <option value="under-30">До 30 000 ₽</option>
+                <option value="30-60">30 000 – 60 000 ₽</option>
+                <option value="over-60">От 60 000 ₽</option>
+              </select>
+            </div>
+
+            <div class="filter-select">
+              <label class="visually-hidden" for="filter-country">Фильтр по стране</label>
+              <select id="filter-country" name="country">
+                <option value="all">Тип страны</option>
+                <option value="без визы">Безвизовые</option>
+                <option value="виза">Нужна виза</option>
+              </select>
+            </div>
+
+            <div class="filter-select">
+              <label class="visually-hidden" for="filter-season">Фильтр по сезону</label>
+              <select id="filter-season" name="season">
+                <option value="all">По сезону</option>
+                <option value="summer">Пляжный / Лето</option>
+                <option value="excursion">Экскурсии / Осень-Весна</option>
+              </select>
+            </div>
+
+            <button id="reset-filters" class="filter-reset-btn" type="button">Сбросить фильтры</button>
+          </div>
+        </form>
+
+        <p id="filter-status" class="filter-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Блок 2. Каталог направлений -->
+    <section class="section" aria-labelledby="recommended-title">
+      <div class="container">
+        <h2 id="recommended-title" class="section__title section__title--center">РЕКОМЕНДУЕМЫЕ НАПРАВЛЕНИЯ</h2>
+
+        <div id="catalog-grid" class="cards-grid cards-grid--4">
+          <!-- Карточка 1 -->
+          <article class="card card--detailed" data-country="турция" data-price="45000" data-visa="без визы">
+            <div class="card__img-wrap">
+              <img class="card__img" src="img/анталия.jpg" alt="Вид на море и курорт Анталия в Турции" width="320" height="200">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="tour.html">Турция (Анталия)</a></h3>
+              <p class="card__desc">Песчаные пляжи, отели все включено и теплое море</p>
+              <ul class="card__meta">
+                <li>Перелёт от 3ч</li>
+                <li>Виза не нужна</li>
+              </ul>
+              <div class="card__footer">
+                <div class="card__price-wrap">
+                  <span class="card__price-label">от</span>
+                  <span class="card__price-val">45 000 ₽</span>
+                </div>
+                <span class="badge-rating">5.0</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 2 -->
+          <article class="card card--detailed" data-country="египет" data-price="52000" data-visa="без визы">
+            <div class="card__img-wrap">
+              <img class="card__img" src="img/шарм эль шейх.jpg" alt="Коралловые рифы и море в Египте" width="320" height="200">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="tour-egypt.html">Египет (Шарм-эль-Шейх)</a></h3>
+              <p class="card__desc">Коралловые рифы, дайвинг и круглогодичное солнце</p>
+              <ul class="card__meta">
+                <li>Перелёт от 4ч</li>
+                <li>Виза не нужна</li>
+              </ul>
+              <div class="card__footer">
+                <div class="card__price-wrap">
+                  <span class="card__price-label">от</span>
+                  <span class="card__price-val">52 000 ₽</span>
+                </div>
+                <span class="badge-rating">4.9</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 3 -->
+          <article class="card card--detailed" data-country="италия" data-price="85000" data-visa="виза">
+            <div class="card__img-wrap">
+              <img class="card__img" src="img/рим.jpg" alt="Фонтан Треви и архитектура Рима в Италии" width="320" height="200">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="tour-italy.html">Италия (Рим)</a></h3>
+              <p class="card__desc">Колизей, Ватикан и лучшая паста в мире</p>
+              <ul class="card__meta">
+                <li>Перелёт от 4ч</li>
+                <li>Виза нужна (Шенген)</li>
+              </ul>
+              <div class="card__footer">
+                <div class="card__price-wrap">
+                  <span class="card__price-label">от</span>
+                  <span class="card__price-val">85 000 ₽</span>
+                </div>
+                <span class="badge-rating">5.0</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 4 -->
+          <article class="card card--detailed" data-country="оаэ" data-price="78000" data-visa="без визы">
+            <div class="card__img-wrap">
+              <img class="card__img" src="img/дубай.jpg" alt="Небоскребы и современный город в Дубае" width="320" height="200">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="tour-uae.html">ОАЭ (Дубай)</a></h3>
+              <p class="card__desc">Небоскребы, шопинг и восточная роскошь</p>
+              <ul class="card__meta">
+                <li>Перелёт от 5ч</li>
+                <li>Виза нужна (электронная)</li>
+              </ul>
+              <div class="card__footer">
+                <div class="card__price-wrap">
+                  <span class="card__price-label">от</span>
+                  <span class="card__price-val">78 000 ₽</span>
+                </div>
+                <span class="badge-rating">5.0</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 5 -->
+          <article class="card card--detailed" data-country="таиланд" data-price="92000" data-visa="без визы">
+            <div class="card__img-wrap">
+              <img class="card__img" src="img/пхукет.jpg" alt="Тропический пляж с лодкой на Пхукете" width="320" height="200" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="tour-thailand.html">Таиланд (Пхукет)</a></h3>
+              <p class="card__desc">Тропические острова, тайский массаж и фрукты</p>
+              <ul class="card__meta">
+                <li>Перелёт от 9ч</li>
+                <li>Виза не нужна (до 60 дней)</li>
+              </ul>
+              <div class="card__footer">
+                <div class="card__price-wrap">
+                  <span class="card__price-label">от</span>
+                  <span class="card__price-val">92 000 ₽</span>
+                </div>
+                <span class="badge-rating">5.0</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 6 -->
+          <article class="card card--detailed" data-country="грузия" data-price="38000" data-visa="без визы">
+            <div class="card__img-wrap">
+              <img class="card__img" src="img/тбилиси.jpg" alt="Панорама старого Тбилиси" width="320" height="200" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="tour-georgia.html">Грузия (Тбилиси)</a></h3>
+              <p class="card__desc">Гостеприимство, вино, хачапури и горы</p>
+              <ul class="card__meta">
+                <li>Перелёт от 3ч</li>
+                <li>Виза не нужна</li>
+              </ul>
+              <div class="card__footer">
+                <div class="card__price-wrap">
+                  <span class="card__price-label">от</span>
+                  <span class="card__price-val">38 000 ₽</span>
+                </div>
+                <span class="badge-rating">4.9</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 7 -->
+          <article class="card card--detailed" data-country="абхазия" data-price="26000" data-visa="без визы">
+            <div class="card__img-wrap">
+              <img class="card__img" src="img/гагра.jpg" alt="Побережье Гагры в Абхазии" width="320" height="200" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="tour-abkhazia.html">Абхазия (Гагра)</a></h3>
+              <p class="card__desc">Бюджетный отдых, чистое море и зелень субтропиков</p>
+              <ul class="card__meta">
+                <li>Перелёт / поезд от 2ч</li>
+                <li>Виза не нужна</li>
+              </ul>
+              <div class="card__footer">
+                <div class="card__price-wrap">
+                  <span class="card__price-label">от</span>
+                  <span class="card__price-val">26 000 ₽</span>
+                </div>
+                <span class="badge-rating">4.7</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 8 -->
+          <article class="card card--detailed" data-country="россия" data-price="22000" data-visa="без визы">
+            <div class="card__img-wrap">
+              <img class="card__img" src="img/сочи.jpg" alt="Набережная в Сочи" width="320" height="200" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="tour-russia.html">Россия (Сочи)</a></h3>
+              <p class="card__desc">Курортный город, горы и побережье</p>
+              <ul class="card__meta">
+                <li>Перелёт от 2ч</li>
+                <li>Виза не нужна</li>
+              </ul>
+              <div class="card__footer">
+                <div class="card__price-wrap">
+                  <span class="card__price-label">от</span>
+                  <span class="card__price-val">22 000 ₽</span>
+                </div>
+                <span class="badge-rating">4.8</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 9 -->
+          <article class="card card--detailed" data-country="испания" data-price="95000" data-visa="виза">
+            <div class="card__img-wrap">
+              <img class="card__img" src="img/барселона.jpg" alt="Архитектура Барселоны" width="320" height="200" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="tour-spain.html">Испания (Барселона)</a></h3>
+              <p class="card__desc">Архитектура Гауди, пляжи и фламенко</p>
+              <ul class="card__meta">
+                <li>Перелёт от 5ч</li>
+                <li>Виза нужна (Шенген)</li>
+              </ul>
+              <div class="card__footer">
+                <div class="card__price-wrap">
+                  <span class="card__price-label">от</span>
+                  <span class="card__price-val">95 000 ₽</span>
+                </div>
+                <span class="badge-rating">5.0</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 10 -->
+          <article class="card card--detailed" data-country="мальдивы" data-price="180000" data-visa="без визы">
+            <div class="card__img-wrap">
+              <img class="card__img" src="img/мале.jpg" alt="Океан и виллы на Мальдивах" width="320" height="200" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="tour-maldives.html">Мальдивы (Мале)</a></h3>
+              <p class="card__desc">Супер-отдых с виллой, белый песок и цитадели</p>
+              <ul class="card__meta">
+                <li>Перелёт от 10ч</li>
+                <li>Виза не нужна</li>
+              </ul>
+              <div class="card__footer">
+                <div class="card__price-wrap">
+                  <span class="card__price-label">от</span>
+                  <span class="card__price-val">180 000 ₽</span>
+                </div>
+                <span class="badge-rating">4.8</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 11 -->
+          <article class="card card--detailed" data-country="греция" data-price="88000" data-visa="виза">
+            <div class="card__img-wrap">
+              <img class="card__img" src="img/санторини.jpg" alt="Белые дома Санторини в Греции" width="320" height="200" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="tour-greece.html">Греция (Санторини)</a></h3>
+              <p class="card__desc">Белые домики, закаты и Эгейское море</p>
+              <ul class="card__meta">
+                <li>Перелёт от 4ч</li>
+                <li>Виза нужна (Шенген)</li>
+              </ul>
+              <div class="card__footer">
+                <div class="card__price-wrap">
+                  <span class="card__price-label">от</span>
+                  <span class="card__price-val">88 000 ₽</span>
+                </div>
+                <span class="badge-rating">5.0</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Карточка 12 -->
+          <article class="card card--detailed" data-country="армения" data-price="32000" data-visa="без визы">
+            <div class="card__img-wrap">
+              <img class="card__img" src="img/ереван.jpg" alt="Площадь Республики в Ереване" width="320" height="200" loading="lazy">
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="tour-armenia.html">Армения (Ереван)</a></h3>
+              <p class="card__desc">Древняя культура, горы и горный Севан</p>
+              <ul class="card__meta">
+                <li>Перелёт от 3ч</li>
+                <li>Виза не нужна</li>
+              </ul>
+              <div class="card__footer">
+                <div class="card__price-wrap">
+                  <span class="card__price-label">от</span>
+                  <span class="card__price-val">32 000 ₽</span>
+                </div>
+                <span class="badge-rating">5.0</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="section__cta">
+          <button id="load-more-btn" class="btn btn--primary" type="button">Показать ещё</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 3. Тест / Бот подбора -->
+    <section class="section section--alt" aria-labelledby="quiz-title">
+      <div class="container">
+        <div class="quiz-banner">
+          <h2 id="quiz-title" class="quiz-banner__title">НЕ ЗНАЕТЕ ЧТО ВЫБРАТЬ?</h2>
+          <p class="quiz-banner__text">Ответьте на 5 вопросов, и наш бот подберет идеальное путешествие под ваш бюджет и вкус.</p>
+          <a class="btn btn--quiz" href="quiz.html">Пройти тест</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand brand--light" href="index.html">
+          <img class="brand__logo" src="img/лого.svg" alt="" width="34" height="34">
+          <span class="brand__name">VENTURE</span>
+        </a>
+        <p class="site-footer__desc">Помогаем открывать новые страны без лишних хлопот.</p>
+        <p class="site-footer__copy">© 2026 Туристический сервис “Venture”. Все права защищены.</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Навигация</h2>
+        <ul class="site-footer__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="directions.html">Направления</a></li>
+          <li><a href="services.html">Услуги</a></li>
+          <li><a href="blog.html">Блог</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Услуги</h2>
+        <ul class="site-footer__list">
+          <li><a href="services.html#tours">Подбор туров</a></li>
+          <li><a href="services.html#hotels">Бронирование отелей</a></li>
+          <li><a href="services.html#flights">Авиабилеты</a></li>
+          <li><a href="services.html#visas">Оформление виз</a></li>
+          <li><a href="services.html#insurance">Туристическая страховка</a></li>
+          <li><a href="services.html#transfers">Трансферы и экскурсии</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">МЫ В СОЦСЕТЯХ</h2>
+        <ul class="site-footer__list">
+          <li><a href="https://vk.com" target="_blank" rel="noopener">Vk</a></li>
+          <li><a href="https://t.me" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
