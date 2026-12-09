@@ -75,6 +75,7 @@ a {
 
 .site-header__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -101,25 +102,51 @@ a {
 
 .nav-toggle {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px 14px;
-  font: inherit;
-  color: #ffffff;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: var(--radius);
   cursor: pointer;
 }
 
+.nav-toggle__line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+/* Анимация превращения в крестик при открытии */
+.nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 .site-nav {
   display: none;
   width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 12px;
 }
 
 .site-nav.is-open {
   display: block;
-  padding-bottom: 16px;
+  padding-bottom: 18px;
 }
 
 .site-nav__list {
@@ -128,17 +155,17 @@ a {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .site-nav__link {
-  display: inline-block;
+  display: block;
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 4px 0;
+  padding: 8px 4px;
   border-bottom: 2px solid transparent;
 }
 
@@ -146,6 +173,7 @@ a {
 .site-nav__link:hover {
   border-bottom-color: #ffffff;
 }
+
 
 .hero {
   position: relative;
@@ -619,10 +647,19 @@ a {
     display: none;
   }
 
-  .site-nav {
+    .site-nav {
     display: block;
     width: auto;
+    border-top: none;
+    padding-top: 0;
   }
+
+  .site-nav__link {
+    display: inline-block;
+    font-size: 0.875rem;
+    padding: 4px 0;
+  }
+
 
   .site-nav__list {
     flex-direction: row;
